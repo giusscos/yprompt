@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%lld reads with Voice Scroll</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld czytanie z Przewijaniem głosem</string>
+			<key>few</key>
+			<string>%lld czytania z Przewijaniem głosem</string>
+			<key>many</key>
+			<string>%lld czytań z Przewijaniem głosem</string>
+			<key>other</key>
+			<string>%lld czytania z Przewijaniem głosem</string>
+		</dict>
+	</dict>
+	<key>%lld videos saved without the mark</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld wideo zapisane bez znaku</string>
+			<key>few</key>
+			<string>%lld wideo zapisane bez znaku</string>
+			<key>many</key>
+			<string>%lld wideo zapisanych bez znaku</string>
+			<key>other</key>
+			<string>%lld wideo zapisanego bez znaku</string>
+		</dict>
+	</dict>
+	<key>%lld reads from the notch</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld czytanie z notcha</string>
+			<key>few</key>
+			<string>%lld czytania z notcha</string>
+			<key>many</key>
+			<string>%lld czytań z notcha</string>
+			<key>other</key>
+			<string>%lld czytania z notcha</string>
+		</dict>
+	</dict>
+	<key>%lld Delivery Reports opened</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld otwarty raport wypowiedzi</string>
+			<key>few</key>
+			<string>%lld otwarte raporty wypowiedzi</string>
+			<key>many</key>
+			<string>%lld otwartych raportów wypowiedzi</string>
+			<key>other</key>
+			<string>%lld otwartego raportu wypowiedzi</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

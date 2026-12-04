@@ -681,3 +681,33 @@
 "A Roomier Script Editor" = "ゆとりのある原稿エディタ";
 "Your title at the top of the page, more space around every line, and formatting right above the keyboard." = "ページの一番上にタイトル、行間にゆとり、そしてキーボードのすぐ上に書式ボタン。";
 "App Tour" = "アプリツアー";
+
+/* Onboarding: try Voice Scroll; paywall feature list */
+"Say It Out Loud" = "声に出して読んでみよう";
+"Read the line below. yPrompt follows your voice and waits when you pause." = "下の文を読んでみてください。yPromptが声についていき、間を置くと待ちます。";
+"Start Reading" = "読み始める";
+"Skip" = "スキップ";
+"That's Voice Scroll, one of the Pro tools." = "これが音声スクロール、Proのツールのひとつです。";
+"yPrompt couldn't use the microphone. Check that one is connected, then try again." = "yPromptでマイクを使用できませんでした。マイクが接続されているか確認して、もう一度お試しください。";
+"See All Pro Features" = "Proの機能をすべて見る";
+"Show Less" = "表示を減らす";
+
+/* Trial checklist and trial reminder recap */
+"Read with Voice Scroll" = "音声スクロールで読む";
+"Save a video without the mark" = "マークなしでビデオを保存する";
+"Read from the notch" = "ノッチから読む";
+"Check your Delivery Report" = "話し方レポートを見る";
+"Set Scrolling to Voice, then start reading." = "「スクロール」を「音声」にして、読み始めましょう。";
+"Start reading a script, then tap the microphone." = "原稿を読み始めて、マイクをタップしましょう。";
+"Record a take, then save it from the editor." = "収録して、エディタから保存しましょう。";
+"Set Display to Notch, then start reading." = "「表示」を「ノッチ」にして、読み始めましょう。";
+"After a take, tap Delivery in the editor." = "収録後、エディタで「話し方」をタップしましょう。";
+"After a take, click Delivery in the editor." = "収録後、エディタで「話し方」をクリックしましょう。";
+"So far in your trial: %@." = "トライアルでこれまでに：%@。";
+"Before your trial ends, try Voice Scroll: set Scrolling to Voice, then start reading." = "トライアルが終わる前に音声スクロールを試しましょう。「スクロール」を「音声」にして、読み始めてください。";
+"Before your trial ends, try Voice Scroll: start reading a script, then tap the microphone." = "トライアルが終わる前に音声スクロールを試しましょう。原稿を読み始めて、マイクをタップしてください。";
+"Your Pro Trial" = "Proのトライアル";
+"Trial ends on %@" = "トライアル終了日：%@";
+"Hide" = "非表示";
+"You've tried the best of Pro." = "Proの主な機能をひととおり試しました。";
+"A checklist on your Scripts list keeps track as you try them." = "原稿リストのチェックリストで、試した機能を確認できます。";

@@ -26,15 +26,19 @@ struct ProTrialWelcomeView: View {
             }
             .padding(.top, 4)
 
+            // The same three tools the trial checklist on the scripts list ticks off.
             VStack(alignment: .leading, spacing: 14) {
                 row("mic.fill", .purple, "Voice Scroll", "Follows your words as you speak and waits when you pause.")
-                row("music.note.list", .green, "Lyrics Style", "Every word lights up as you read, like song lyrics.")
                 #if os(macOS)
                 row("camera.fill", .indigo, "Mac Notch Teleprompter", "Read from the notch, right next to your Mac's camera.")
                 #else
-                row("pip.fill", .indigo, "Picture in Picture", "Keep your script over the Camera app or a video call.")
-                #endif
                 row("sparkles.rectangle.stack.fill", .orange, "No yPrompt Mark", "Save your videos without the \"Made with yPrompt\" mark.")
+                #endif
+                row("chart.bar.xaxis", .mint, "Delivery Report", "Your pace, filler words, pauses and skipped lines after every take.")
+                Label("A checklist on your Scripts list keeps track as you try them.", systemImage: "checklist")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .padding(.top, 2)
             }
             .padding(16)
             .ypGlassEffect(cornerRadius: 16)

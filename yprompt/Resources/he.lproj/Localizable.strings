@@ -681,3 +681,33 @@
 "A Roomier Script Editor" = "עורך תסריטים מרווח יותר";
 "Your title at the top of the page, more space around every line, and formatting right above the keyboard." = "הכותרת בראש העמוד, יותר מרווח בין השורות ועיצוב טקסט ממש מעל המקלדת.";
 "App Tour" = "סיור באפליקציה";
+
+/* Onboarding: try Voice Scroll; paywall feature list */
+"Say It Out Loud" = "תגידו את זה בקול";
+"Read the line below. yPrompt follows your voice and waits when you pause." = "קראו את השורה למטה. yPrompt עוקב אחרי הקול שלכם ומחכה כשאתם עוצרים.";
+"Start Reading" = "התחלת קריאה";
+"Skip" = "דילוג";
+"That's Voice Scroll, one of the Pro tools." = "זו גלילה קולית, אחד מכלי ה-Pro.";
+"yPrompt couldn't use the microphone. Check that one is connected, then try again." = "ל-yPrompt לא הייתה אפשרות להשתמש במיקרופון. בדקו שמיקרופון מחובר ונסו שוב.";
+"See All Pro Features" = "כל תכונות ה-Pro";
+"Show Less" = "הצגת פחות";
+
+/* Trial checklist and trial reminder recap */
+"Read with Voice Scroll" = "קריאה עם גלילה קולית";
+"Save a video without the mark" = "שמירת סרטון בלי הסימן";
+"Read from the notch" = "קריאה מהמגרעת";
+"Check your Delivery Report" = "צפייה בדוח ההגשה";
+"Set Scrolling to Voice, then start reading." = "הגדירו את ״גלילה״ ל״קול״ והתחילו לקרוא.";
+"Start reading a script, then tap the microphone." = "התחילו לקרוא תסריט, ואז הקישו על המיקרופון.";
+"Record a take, then save it from the editor." = "הקליטו טייק ושמרו אותו מהעורך.";
+"Set Display to Notch, then start reading." = "הגדירו את ״תצוגה״ ל״מגרעת״ והתחילו לקרוא.";
+"After a take, tap Delivery in the editor." = "אחרי טייק, הקישו על ״הגשה״ בעורך.";
+"After a take, click Delivery in the editor." = "אחרי טייק, לחצו על ״הגשה״ בעורך.";
+"So far in your trial: %@." = "עד עכשיו בתקופת הניסיון: %@.";
+"Before your trial ends, try Voice Scroll: set Scrolling to Voice, then start reading." = "לפני שתקופת הניסיון מסתיימת, נסו גלילה קולית: הגדירו את ״גלילה״ ל״קול״ והתחילו לקרוא.";
+"Before your trial ends, try Voice Scroll: start reading a script, then tap the microphone." = "לפני שתקופת הניסיון מסתיימת, נסו גלילה קולית: התחילו לקרוא תסריט, ואז הקישו על המיקרופון.";
+"Your Pro Trial" = "תקופת הניסיון של Pro";
+"Trial ends on %@" = "תקופת הניסיון מסתיימת ב-%@";
+"Hide" = "הסתרה";
+"You've tried the best of Pro." = "ניסיתם את הטוב ביותר של Pro.";
+"A checklist on your Scripts list keeps track as you try them." = "רשימת משימות ברשימת התסריטים מסמנת את מה שניסיתם.";

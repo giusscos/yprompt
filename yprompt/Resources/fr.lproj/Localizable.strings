@@ -723,3 +723,33 @@
 "A Roomier Script Editor" = "Un éditeur de script plus aéré";
 "Your title at the top of the page, more space around every line, and formatting right above the keyboard." = "Votre titre en haut de la page, plus d'espace entre les lignes et la mise en forme juste au-dessus du clavier.";
 "App Tour" = "Visite de l'App";
+
+/* Onboarding: try Voice Scroll; paywall feature list */
+"Say It Out Loud" = "Dites-le à voix haute";
+"Read the line below. yPrompt follows your voice and waits when you pause." = "Lisez la ligne ci-dessous. yPrompt suit votre voix et attend quand vous faites une pause.";
+"Start Reading" = "Commencer la lecture";
+"Skip" = "Passer";
+"That's Voice Scroll, one of the Pro tools." = "C'est le Défilement Vocal, l'un des outils Pro.";
+"yPrompt couldn't use the microphone. Check that one is connected, then try again." = "yPrompt n'a pas pu utiliser le micro. Vérifiez qu'un micro est connecté, puis réessayez.";
+"See All Pro Features" = "Voir toutes les fonctions Pro";
+"Show Less" = "Afficher moins";
+
+/* Trial checklist and trial reminder recap */
+"Read with Voice Scroll" = "Lire avec le Défilement Vocal";
+"Save a video without the mark" = "Enregistrer une vidéo sans la marque";
+"Read from the notch" = "Lire depuis l'encoche";
+"Check your Delivery Report" = "Consulter votre bilan d'élocution";
+"Set Scrolling to Voice, then start reading." = "Réglez « Défilement » sur « Voix », puis commencez à lire.";
+"Start reading a script, then tap the microphone." = "Commencez à lire un script, puis touchez le micro.";
+"Record a take, then save it from the editor." = "Faites une prise, puis enregistrez-la depuis l'éditeur.";
+"Set Display to Notch, then start reading." = "Réglez « Affichage » sur « Encoche », puis commencez à lire.";
+"After a take, tap Delivery in the editor." = "Après une prise, touchez « Élocution » dans l'éditeur.";
+"After a take, click Delivery in the editor." = "Après une prise, cliquez sur « Élocution » dans l'éditeur.";
+"So far in your trial: %@." = "Jusqu'ici pendant votre essai : %@.";
+"Before your trial ends, try Voice Scroll: set Scrolling to Voice, then start reading." = "Avant la fin de votre essai, essayez le Défilement Vocal : réglez « Défilement » sur « Voix », puis commencez à lire.";
+"Before your trial ends, try Voice Scroll: start reading a script, then tap the microphone." = "Avant la fin de votre essai, essayez le Défilement Vocal : commencez à lire un script, puis touchez le micro.";
+"Your Pro Trial" = "Votre essai Pro";
+"Trial ends on %@" = "L'essai se termine le %@";
+"Hide" = "Masquer";
+"You've tried the best of Pro." = "Vous avez essayé le meilleur de Pro.";
+"A checklist on your Scripts list keeps track as you try them." = "Une liste dans vos Scripts coche ce que vous avez essayé.";

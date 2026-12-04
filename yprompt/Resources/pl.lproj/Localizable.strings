@@ -681,3 +681,33 @@
 "A Roomier Script Editor" = "Przestronniejszy edytor";
 "Your title at the top of the page, more space around every line, and formatting right above the keyboard." = "Tytuł na górze strony, więcej miejsca między wierszami i formatowanie tuż nad klawiaturą.";
 "App Tour" = "Przewodnik";
+
+/* Onboarding: try Voice Scroll; paywall feature list */
+"Say It Out Loud" = "Powiedz to na głos";
+"Read the line below. yPrompt follows your voice and waits when you pause." = "Przeczytaj zdanie poniżej. yPrompt podąża za Twoim głosem i czeka, gdy robisz pauzę.";
+"Start Reading" = "Zacznij czytać";
+"Skip" = "Pomiń";
+"That's Voice Scroll, one of the Pro tools." = "To jest Przewijanie głosem, jedno z narzędzi Pro.";
+"yPrompt couldn't use the microphone. Check that one is connected, then try again." = "yPrompt nie może użyć mikrofonu. Sprawdź, czy jest podłączony, i spróbuj ponownie.";
+"See All Pro Features" = "Zobacz wszystkie funkcje Pro";
+"Show Less" = "Pokaż mniej";
+
+/* Trial checklist and trial reminder recap */
+"Read with Voice Scroll" = "Czytaj z Przewijaniem głosem";
+"Save a video without the mark" = "Zapisz wideo bez znaku";
+"Read from the notch" = "Czytaj z notcha";
+"Check your Delivery Report" = "Sprawdź raport wypowiedzi";
+"Set Scrolling to Voice, then start reading." = "Ustaw „Przewijanie” na „Głos” i zacznij czytać.";
+"Start reading a script, then tap the microphone." = "Zacznij czytać skrypt, a potem stuknij mikrofon.";
+"Record a take, then save it from the editor." = "Nagraj ujęcie, a potem zapisz je w edytorze.";
+"Set Display to Notch, then start reading." = "Ustaw „Wyświetlanie” na „Notch” i zacznij czytać.";
+"After a take, tap Delivery in the editor." = "Po ujęciu stuknij „Wypowiedź” w edytorze.";
+"After a take, click Delivery in the editor." = "Po ujęciu kliknij „Wypowiedź” w edytorze.";
+"So far in your trial: %@." = "Do tej pory w okresie próbnym: %@.";
+"Before your trial ends, try Voice Scroll: set Scrolling to Voice, then start reading." = "Zanim skończy się okres próbny, wypróbuj Przewijanie głosem: ustaw „Przewijanie” na „Głos” i zacznij czytać.";
+"Before your trial ends, try Voice Scroll: start reading a script, then tap the microphone." = "Zanim skończy się okres próbny, wypróbuj Przewijanie głosem: zacznij czytać skrypt, a potem stuknij mikrofon.";
+"Your Pro Trial" = "Twój okres próbny Pro";
+"Trial ends on %@" = "Okres próbny kończy się %@";
+"Hide" = "Ukryj";
+"You've tried the best of Pro." = "Wypróbowano to, co najlepsze w Pro.";
+"A checklist on your Scripts list keeps track as you try them." = "Lista w Skryptach odhacza to, co już wypróbowano.";

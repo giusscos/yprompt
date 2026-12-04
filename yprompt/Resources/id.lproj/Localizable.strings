@@ -723,3 +723,33 @@
 "A Roomier Script Editor" = "Editor Naskah yang Lebih Lega";
 "Your title at the top of the page, more space around every line, and formatting right above the keyboard." = "Judul di atas halaman, ruang lebih lega antarbaris, dan format teks tepat di atas papan ketik.";
 "App Tour" = "Tur Aplikasi";
+
+/* Onboarding: try Voice Scroll; paywall feature list */
+"Say It Out Loud" = "Ucapkan dengan Lantang";
+"Read the line below. yPrompt follows your voice and waits when you pause." = "Bacakan baris di bawah. yPrompt mengikuti suara Anda dan menunggu saat Anda berhenti.";
+"Start Reading" = "Mulai Membaca";
+"Skip" = "Lewati";
+"That's Voice Scroll, one of the Pro tools." = "Itulah Gulir Suara, salah satu alat Pro.";
+"yPrompt couldn't use the microphone. Check that one is connected, then try again." = "yPrompt tidak dapat menggunakan mikrofon. Pastikan mikrofon terhubung, lalu coba lagi.";
+"See All Pro Features" = "Lihat Semua Fitur Pro";
+"Show Less" = "Tampilkan Lebih Sedikit";
+
+/* Trial checklist and trial reminder recap */
+"Read with Voice Scroll" = "Baca dengan Gulir Suara";
+"Save a video without the mark" = "Simpan video tanpa tanda";
+"Read from the notch" = "Baca dari notch";
+"Check your Delivery Report" = "Lihat Laporan Cara Bicara";
+"Set Scrolling to Voice, then start reading." = "Atur Gulir ke Suara, lalu mulai membaca.";
+"Start reading a script, then tap the microphone." = "Mulai membaca naskah, lalu ketuk mikrofon.";
+"Record a take, then save it from the editor." = "Rekam satu pengambilan, lalu simpan dari editor.";
+"Set Display to Notch, then start reading." = "Atur Tampilan ke Notch, lalu mulai membaca.";
+"After a take, tap Delivery in the editor." = "Setelah pengambilan, ketuk Cara Bicara di editor.";
+"After a take, click Delivery in the editor." = "Setelah pengambilan, klik Cara Bicara di editor.";
+"So far in your trial: %@." = "Sejauh ini dalam uji coba Anda: %@.";
+"Before your trial ends, try Voice Scroll: set Scrolling to Voice, then start reading." = "Sebelum uji coba berakhir, coba Gulir Suara: atur Gulir ke Suara, lalu mulai membaca.";
+"Before your trial ends, try Voice Scroll: start reading a script, then tap the microphone." = "Sebelum uji coba berakhir, coba Gulir Suara: mulai membaca naskah, lalu ketuk mikrofon.";
+"Your Pro Trial" = "Uji Coba Pro Anda";
+"Trial ends on %@" = "Uji coba berakhir pada %@";
+"Hide" = "Sembunyikan";
+"You've tried the best of Pro." = "Anda sudah mencoba yang terbaik dari Pro.";
+"A checklist on your Scripts list keeps track as you try them." = "Daftar periksa di daftar Naskah mencatat apa yang sudah Anda coba.";

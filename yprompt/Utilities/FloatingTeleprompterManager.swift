@@ -237,6 +237,7 @@ final class FloatingTeleprompterManager {
         startArrowKeyMonitor()
         isVisible = true
         applyRecordMode()
+        if notchMode { TrialProgress.record(.notch) }
     }
 
     func showQueue(scripts: [Script], storeKit: StoreKitService? = nil) {
@@ -292,6 +293,7 @@ final class FloatingTeleprompterManager {
             panel?.orderOut(nil)
             if notchPanel == nil { buildNotchPanel() }
             animateNotchIn()
+            TrialProgress.record(.notch)
         } else {
             animateNotchOut {
                 if self.panel == nil { self.buildPanel() }

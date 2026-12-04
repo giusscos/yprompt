@@ -681,3 +681,33 @@
 "A Roomier Script Editor" = "Daha Ferah Bir Metin Düzenleyici";
 "Your title at the top of the page, more space around every line, and formatting right above the keyboard." = "Başlığınız sayfanın en üstünde, satırlar arasında daha fazla boşluk ve biçimlendirme klavyenin hemen üstünde.";
 "App Tour" = "Uygulama Turu";
+
+/* Onboarding: try Voice Scroll; paywall feature list */
+"Say It Out Loud" = "Sesli Okuyun";
+"Read the line below. yPrompt follows your voice and waits when you pause." = "Aşağıdaki satırı okuyun. yPrompt sesinizi takip eder, duraksadığınızda bekler.";
+"Start Reading" = "Okumaya Başla";
+"Skip" = "Atla";
+"That's Voice Scroll, one of the Pro tools." = "İşte Sesle Kaydırma, Pro araçlarından biri.";
+"yPrompt couldn't use the microphone. Check that one is connected, then try again." = "yPrompt mikrofonu kullanamadı. Bir mikrofonun bağlı olduğunu kontrol edip tekrar deneyin.";
+"See All Pro Features" = "Tüm Pro Özelliklerini Gör";
+"Show Less" = "Daha Az Göster";
+
+/* Trial checklist and trial reminder recap */
+"Read with Voice Scroll" = "Sesle Kaydırma ile okuyun";
+"Save a video without the mark" = "İşaretsiz bir video kaydedin";
+"Read from the notch" = "Çentikten okuyun";
+"Check your Delivery Report" = "Konuşma Raporunuza bakın";
+"Set Scrolling to Voice, then start reading." = "“Kaydırma” ayarını “Ses” yapın, sonra okumaya başlayın.";
+"Start reading a script, then tap the microphone." = "Bir metni okumaya başlayın, sonra mikrofona dokunun.";
+"Record a take, then save it from the editor." = "Bir çekim yapın, sonra düzenleyiciden kaydedin.";
+"Set Display to Notch, then start reading." = "“Görüntü” ayarını “Çentik” yapın, sonra okumaya başlayın.";
+"After a take, tap Delivery in the editor." = "Bir çekimden sonra düzenleyicide “Konuşma” öğesine dokunun.";
+"After a take, click Delivery in the editor." = "Bir çekimden sonra düzenleyicide “Konuşma” öğesine tıklayın.";
+"So far in your trial: %@." = "Denemenizde şu ana kadar: %@.";
+"Before your trial ends, try Voice Scroll: set Scrolling to Voice, then start reading." = "Denemeniz bitmeden Sesle Kaydırma’yı deneyin: “Kaydırma” ayarını “Ses” yapın, sonra okumaya başlayın.";
+"Before your trial ends, try Voice Scroll: start reading a script, then tap the microphone." = "Denemeniz bitmeden Sesle Kaydırma’yı deneyin: bir metni okumaya başlayın, sonra mikrofona dokunun.";
+"Your Pro Trial" = "Pro Denemeniz";
+"Trial ends on %@" = "Deneme bitişi: %@";
+"Hide" = "Gizle";
+"You've tried the best of Pro." = "Pro’nun en iyilerini denediniz.";
+"A checklist on your Scripts list keeps track as you try them." = "Metinler listenizdeki kontrol listesi denediklerinizi takip eder.";

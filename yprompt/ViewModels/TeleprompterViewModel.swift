@@ -64,6 +64,8 @@ class TeleprompterViewModel {
 
     #if !os(watchOS)
     let voiceScrollService = VoiceScrollService()
+    /// Whether reading this script with Voice Scroll has been counted for the trial checklist.
+    @ObservationIgnored private var countedVoiceRead = false
     #endif
 
     var contentHeight: CGFloat = 0
@@ -103,6 +105,7 @@ class TeleprompterViewModel {
         aligner = trackable ? WordAligner(words: words) : nil
         lastHeardDate = nil
         voiceScrollService.prepareTracking(for: trackable ? words : nil)
+        countedVoiceRead = false
         #endif
         setWordPosition(0)
     }
@@ -145,7 +148,7 @@ class TeleprompterViewModel {
         showControls = true
         if timedDuration != nil { startTimedElapsedTask() }
         #if !os(watchOS)
-        if voiceScrollEnabled { voiceScrollService.start() }
+        if voiceScrollEnabled { startListening() }
         #endif
         startScrollTask()
         scheduleHideControls()
@@ -310,6 +313,15 @@ class TeleprompterViewModel {
     // MARK: - Voice Scroll
 
     #if !os(watchOS)
+    /// Starts following the voice; the first time for this script counts as a read for the trial checklist.
+    private func startListening() {
+        voiceScrollService.start()
+        if !countedVoiceRead {
+            countedVoiceRead = true
+            TrialProgress.record(.voice)
+        }
+    }
+
     func toggleVoiceScroll(autoPlay: Bool = true) async {
         if voiceScrollEnabled {
             voiceScrollEnabled = false
@@ -321,7 +333,7 @@ class TeleprompterViewModel {
                 showVoiceMeter = true
                 syncAlignerToPosition()
                 if isPlaying {
-                    voiceScrollService.start()
+                    startListening()
                 } else if autoPlay {
                     play()
                 }

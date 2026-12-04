@@ -789,6 +789,7 @@ final class RecordingEditorModel {
                     RecordingLibrary.shared.save(recording, keepingFiles: true)
                     RatingService.shared.recordRecordingSaved()
                     if mark != nil { TipState.savedWithMark() }
+                    if isVideo && mark == nil { TrialProgress.record(.cleanVideo) }
                     renderState = .saved
                     try? await Task.sleep(for: .seconds(1.5))
                     if renderState == .saved { renderState = .idle }
@@ -798,6 +799,7 @@ final class RecordingEditorModel {
                         : RecordingExporter.writeTextFiles(next: url, lines: captionLines, editList: editList)
                     renderState = .idle
                     shareItems = ShareItems(urls: [url] + textFiles)
+                    if isVideo && mark == nil { TrialProgress.record(.cleanVideo) }
                 }
             } catch {
                 if Task.isCancelled || error is CancellationError {

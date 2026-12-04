@@ -681,3 +681,33 @@
 "A Roomier Script Editor" = "ตัวแก้ไขบทที่โปร่งขึ้น";
 "Your title at the top of the page, more space around every line, and formatting right above the keyboard." = "ชื่อเรื่องอยู่บนสุดของหน้า เว้นระยะบรรทัดมากขึ้น และปุ่มจัดรูปแบบอยู่เหนือแป้นพิมพ์";
 "App Tour" = "การแนะนำแอป";
+
+/* Onboarding: try Voice Scroll; paywall feature list */
+"Say It Out Loud" = "ลองอ่านออกเสียง";
+"Read the line below. yPrompt follows your voice and waits when you pause." = "อ่านประโยคด้านล่าง yPrompt จะตามเสียงของคุณและรอเมื่อคุณหยุด";
+"Start Reading" = "เริ่มอ่าน";
+"Skip" = "ข้าม";
+"That's Voice Scroll, one of the Pro tools." = "นี่คือการเลื่อนด้วยเสียง หนึ่งในเครื่องมือ Pro";
+"yPrompt couldn't use the microphone. Check that one is connected, then try again." = "yPrompt ใช้ไมโครโฟนไม่ได้ ตรวจสอบว่าได้เชื่อมต่อไมโครโฟนแล้ว จากนั้นลองอีกครั้ง";
+"See All Pro Features" = "ดูฟีเจอร์ Pro ทั้งหมด";
+"Show Less" = "แสดงน้อยลง";
+
+/* Trial checklist and trial reminder recap */
+"Read with Voice Scroll" = "อ่านด้วยการเลื่อนด้วยเสียง";
+"Save a video without the mark" = "บันทึกวิดีโอโดยไม่มีเครื่องหมาย";
+"Read from the notch" = "อ่านจากรอยบาก";
+"Check your Delivery Report" = "ดูรายงานการพูด";
+"Set Scrolling to Voice, then start reading." = "ตั้ง “การเลื่อน” เป็น “เสียง” แล้วเริ่มอ่าน";
+"Start reading a script, then tap the microphone." = "เริ่มอ่านสคริปต์ แล้วแตะไมโครโฟน";
+"Record a take, then save it from the editor." = "อัดเทค แล้วบันทึกจากตัวแก้ไข";
+"Set Display to Notch, then start reading." = "ตั้ง “การแสดงผล” เป็น “รอยบาก” แล้วเริ่มอ่าน";
+"After a take, tap Delivery in the editor." = "หลังอัดเทค แตะ “การพูด” ในตัวแก้ไข";
+"After a take, click Delivery in the editor." = "หลังอัดเทค คลิก “การพูด” ในตัวแก้ไข";
+"So far in your trial: %@." = "ช่วงทดลองใช้จนถึงตอนนี้: %@";
+"Before your trial ends, try Voice Scroll: set Scrolling to Voice, then start reading." = "ก่อนช่วงทดลองใช้จะสิ้นสุด ลองการเลื่อนด้วยเสียง: ตั้ง “การเลื่อน” เป็น “เสียง” แล้วเริ่มอ่าน";
+"Before your trial ends, try Voice Scroll: start reading a script, then tap the microphone." = "ก่อนช่วงทดลองใช้จะสิ้นสุด ลองการเลื่อนด้วยเสียง: เริ่มอ่านสคริปต์ แล้วแตะไมโครโฟน";
+"Your Pro Trial" = "ช่วงทดลองใช้ Pro ของคุณ";
+"Trial ends on %@" = "ช่วงทดลองใช้สิ้นสุด %@";
+"Hide" = "ซ่อน";
+"You've tried the best of Pro." = "คุณได้ลองสิ่งที่ดีที่สุดของ Pro แล้ว";
+"A checklist on your Scripts list keeps track as you try them." = "รายการตรวจสอบในรายการสคริปต์จะติดตามสิ่งที่คุณลองแล้ว";

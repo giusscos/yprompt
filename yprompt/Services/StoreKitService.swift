@@ -23,6 +23,9 @@ class StoreKitService {
     var hasCheckedEntitlements = false
     /// Changes on every completed purchase made in this app session.
     var lastPurchaseDate: Date?
+    /// When the free trial this Apple ID is in started and ends; nil outside a trial.
+    /// Drives the trial checklist and the recap in the trial reminder.
+    var trialPeriod: DateInterval?
 
     @ObservationIgnored nonisolated(unsafe) private var transactionListener: Task<Void, Error>?
 
@@ -104,11 +107,13 @@ class StoreKitService {
                 purchasedProductIDs.insert(transaction.productID)
             }
             await transaction.finish()
+            if startedTrial { trialPeriod = Self.trialPeriod(of: transaction) }
             lastPurchaseDate = .now
             if startedTrial {
                 RatingService.shared.recordPositiveMoment()
-                let end = transaction.expirationDate
-                Task { await TrialReminder.schedule(trialEndsAt: end) }
+                if let trial = trialPeriod {
+                    Task { await TrialReminder.schedule(trial: trial) }
+                }
             } else {
                 RatingService.shared.purchaseCompleted()
             }
@@ -159,6 +164,7 @@ class StoreKitService {
     /// current entitlements, each product's latest transaction, and the subscription group status.
     func refreshEntitlements() async {
         var purchased: Set<String> = []
+        var trial: DateInterval?
 
         for await result in Transaction.currentEntitlements {
             if let t = try? checkVerified(result), t.revocationDate == nil {
@@ -172,6 +178,7 @@ class StoreKitService {
                   t.revocationDate == nil, !t.isUpgraded else { continue }
             if let expiration = t.expirationDate, expiration <= .now { continue }
             purchased.insert(t.productID)
+            if t.offerType == .introductory { trial = Self.trialPeriod(of: t) }
         }
 
         // Covers the grace period, where the latest transaction has expired but Pro must continue.
@@ -185,9 +192,23 @@ class StoreKitService {
             }
         }
 
+        #if DEBUG
+        // Shows the trial checklist without buying: launch with `-ypDemoTrial` (and `-ypDemoPro`).
+        if ProcessInfo.processInfo.arguments.contains("-ypDemoTrial") {
+            trial = DateInterval(start: .now.addingTimeInterval(-2 * 86_400), duration: 7 * 86_400)
+        }
+        #endif
+
         log.info("Entitlements: \(purchased.sorted(), privacy: .public)")
         purchasedProductIDs = purchased
+        trialPeriod = trial
         hasCheckedEntitlements = true
+    }
+
+    /// A free trial runs from its first transaction's purchase to that transaction's expiry.
+    private static func trialPeriod(of t: Transaction) -> DateInterval? {
+        guard let end = t.expirationDate, end > t.purchaseDate, end > .now else { return nil }
+        return DateInterval(start: t.purchaseDate, end: end)
     }
 
     private static let ownedProductIDs = [

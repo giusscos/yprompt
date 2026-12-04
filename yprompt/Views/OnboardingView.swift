@@ -15,16 +15,21 @@ struct OnboardingView: View {
 
     @State private var selectedPlanID = AppConstants.yearlySubscriptionID
     @State private var purchaseError: String?
+    @State private var voiceTry = VoiceTryModel()
+    @State private var path: [Step] = []
+    /// A free trial just started here: the Pro page becomes its welcome.
+    @State private var showingTrialWelcome = false
 
     private enum Step: Hashable {
-        case scripts, modes, platform, pro
+        case voice, scripts, modes, platform, pro
     }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             welcomePage
                 .navigationDestination(for: Step.self) { step in
                     switch step {
+                    case .voice:    voicePage
                     case .scripts:  scriptsPage
                     case .modes:    modesPage
                     case .platform: platformPage
@@ -39,8 +44,12 @@ struct OnboardingView: View {
         // after launch (a subscription found on this Apple ID), and that mustn't close it.
         .onChange(of: storeKit.lastPurchaseDate) { _, date in
             guard date != nil else { return }
-            storeKit.trialJustStarted = false
-            close()
+            if storeKit.trialJustStarted {
+                storeKit.trialJustStarted = false
+                withAnimation { showingTrialWelcome = true }
+            } else {
+                close()
+            }
         }
         .alert("Purchase Error", isPresented: Binding(
             get: { purchaseError != nil },
@@ -149,7 +158,7 @@ struct OnboardingView: View {
             .padding(.top, 32)
             .padding(.bottom, 16)
         }
-        .safeAreaInset(edge: .bottom, spacing: 0) { navCTABar(next: .scripts) }
+        .safeAreaInset(edge: .bottom, spacing: 0) { navCTABar(next: .voice) }
         .navigationTitle("")
         .toolbarTitleDisplayMode(.inline)
 #if os(iOS) || os(visionOS)
@@ -168,7 +177,7 @@ struct OnboardingView: View {
     private var teleprompterPreviewCard: some View {
         ZStack {
             Color.black
-            LyricsPreviewText(text: String(localized: "Good morning, everyone. Thank you for being here today. Let's get started."))
+            LyricsPreviewText(text: voicePreviewLine)
                 .font(.title3.weight(.semibold))
                 .lineSpacing(4)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -190,7 +199,84 @@ struct OnboardingView: View {
         }
     }
 
-    // MARK: - Page 2: Scripts list preview
+    // MARK: - Page 2: Try Voice Scroll
+
+    /// The one page to do something on: read a line aloud and watch it follow.
+    private var voicePage: some View {
+        ScrollView(.vertical, showsIndicators: false) {
+            VStack(spacing: 24) {
+                VStack(spacing: 10) {
+                    Text("Say It Out Loud")
+                        .font(.largeTitle.bold())
+                    Text("Read the line below. yPrompt follows your voice and waits when you pause.")
+                        .font(.body)
+                        .foregroundStyle(.secondary)
+                }
+                .multilineTextAlignment(.center)
+                VoiceTryCard(model: voiceTry)
+                    .shadow(color: .black.opacity(0.18), radius: 16, y: 8)
+                VoiceTryStatus(model: voiceTry)
+            }
+            .frame(maxWidth: 520)
+            .padding(.horizontal, 28)
+            .padding(.top, 32)
+            .padding(.bottom, 16)
+            .frame(maxWidth: .infinity)
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) { voiceBottomBar }
+        .navigationTitle("")
+        .toolbarTitleDisplayMode(.inline)
+        .onDisappear { voiceTry.stop() }
+    }
+
+    /// Start Reading until it's been read (or skipped); then Continue.
+    private var voiceBottomBar: some View {
+        VStack(spacing: 12) {
+            switch voiceTry.phase {
+            case .idle, .failed:
+                Button {
+                    Task { await voiceTry.start() }
+                } label: {
+                    Label(voiceTry.phase == .failed ? "Try Again" : "Start Reading", systemImage: "mic.fill")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 14)
+                }
+                .ypGlassProminentButtonStyle()
+                .buttonBorderShape(.capsule)
+                .tint(Color.accentColor)
+                Button { path.append(.scripts) } label: {
+                    Text("Skip")
+                        .font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderless)
+            case .listening, .finished, .denied:
+                Button { path.append(.scripts) } label: {
+                    Text("Continue")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 14)
+                }
+                .ypGlassProminentButtonStyle()
+                .buttonBorderShape(.capsule)
+                .tint(Color.accentColor)
+                if voiceTry.phase == .finished {
+                    Button("Try Again") {
+                        Task { await voiceTry.start() }
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .buttonStyle(.borderless)
+                }
+            }
+        }
+        .padding(.horizontal, 24)
+        .padding(.top, 12)
+        .padding(.bottom)
+        .background { blurFade }
+    }
+
+    // MARK: - Page 3: Scripts list preview
 
     private var scriptsPage: some View {
         ScrollView(.vertical, showsIndicators: false) {
@@ -321,7 +407,7 @@ struct OnboardingView: View {
             .clipShape(Capsule())
     }
 
-    // MARK: - Page 3: Modes with selector preview
+    // MARK: - Page 4: Modes with selector preview
 
     private var modesPage: some View {
         ScrollView(.vertical, showsIndicators: false) {
@@ -388,7 +474,7 @@ struct OnboardingView: View {
         .ypGlassEffect(cornerRadius: 12)
     }
 
-    // MARK: - Page 4: Platform-specific preview
+    // MARK: - Page 5: Platform-specific preview
 
 #if os(macOS)
     private var platformPage: some View {
@@ -575,7 +661,7 @@ struct OnboardingView: View {
                     Capsule()
                         .fill(.black)
                         .frame(width: 84, height: 24)
-                    LyricsPreviewText(text: String(localized: "Good morning, everyone. Thank you for being here today. Let's get started."))
+                    LyricsPreviewText(text: voicePreviewLine)
                         .font(.subheadline.weight(.semibold))
                         .lineLimit(2)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -599,38 +685,21 @@ struct OnboardingView: View {
     }
 #endif
 
-    // MARK: - Page 5: Pro with inline pricing
+    // MARK: - Page 6: Pro with inline pricing
 
     private var proPage: some View {
         ScrollView(.vertical, showsIndicators: false) {
-            VStack(spacing: 24) {
-                VStack(spacing: 8) {
-                    Image(systemName: "crown.fill")
-                        .font(.largeTitle)
-                        .symbolRenderingMode(.palette)
-                        .foregroundStyle(.yellow, .yellow.opacity(0.5))
-                    Text("yPrompt Pro")
-                        .font(.largeTitle.bold())
-                    Text("Unlock everything. No limits.")
-                        .font(.body)
-                        .foregroundStyle(.secondary)
-                }
-                .frame(maxWidth: .infinity)
-                .multilineTextAlignment(.center)
-
-                if storeKit.isLoading {
-                    ProgressView("Loading products…").padding()
-                } else {
-                    inlinePricingCards
-                }
-
-                ProFeatureList()
-                .padding(16)
-                .ypGlassEffect(cornerRadius: 16)
+            if showingTrialWelcome {
+                ProTrialWelcomeView { close() }
+                    .padding(24)
+                    .transition(.opacity)
+            } else {
+                proOffer
             }
-            .padding(24)
         }
-        .safeAreaInset(edge: .bottom, spacing: 0) { proBottomBar }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if !showingTrialWelcome { proBottomBar }
+        }
         .navigationTitle("")
         .toolbarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)
@@ -645,6 +714,32 @@ struct OnboardingView: View {
             }
         }
 #endif
+    }
+
+    private var proOffer: some View {
+        VStack(spacing: 24) {
+            ProHeroCard()
+            VStack(spacing: 8) {
+                Text("yPrompt Pro")
+                    .font(.largeTitle.bold())
+                Text("Unlock everything. No limits.")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity)
+            .multilineTextAlignment(.center)
+
+            if storeKit.isLoading {
+                ProgressView("Loading products…").padding()
+            } else {
+                inlinePricingCards
+            }
+
+            ProFeatureList(lead: .voice)
+                .padding(16)
+                .ypGlassEffect(cornerRadius: 16)
+        }
+        .padding(24)
     }
 
     private var inlinePricingCards: some View {
@@ -685,42 +780,5 @@ struct OnboardingView: View {
                 Text(desc).font(.subheadline).foregroundStyle(.secondary)
             }
         }
-    }
-}
-
-/// Lights up a short text the way Lyrics Style does, then starts over.
-private struct LyricsPreviewText: View {
-    let text: String
-
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var start = Date()
-
-    private let secondsPerCharacter = 0.055
-    private let holdSeconds = 1.4
-    /// How many characters the soft edge of the fill spans.
-    private let edge = 6.0
-
-    var body: some View {
-        if reduceMotion {
-            Text(text).foregroundStyle(.white)
-        } else {
-            TimelineView(.periodic(from: .now, by: 1.0 / 30)) { context in
-                Text(lit(at: context.date))
-            }
-        }
-    }
-
-    private func lit(at date: Date) -> AttributedString {
-        let cycle = Double(text.count) * secondsPerCharacter + holdSeconds
-        let elapsed = date.timeIntervalSince(start).truncatingRemainder(dividingBy: cycle)
-        let filled = elapsed / secondsPerCharacter
-        var result = AttributedString()
-        for (index, character) in text.enumerated() {
-            var piece = AttributedString(String(character))
-            let amount = min(max(0, (filled - Double(index)) / edge), 1)
-            piece.swiftUI.foregroundColor = Color.white.opacity(0.35 + 0.65 * amount)
-            result.append(piece)
-        }
-        return result
     }
 }

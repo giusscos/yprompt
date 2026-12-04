@@ -26,6 +26,7 @@ struct ScriptsListView: View {
     }
     @Query private var settingsArray: [AppSettings]
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
+    @AppStorage("trial.checklistHidden") private var trialChecklistHidden = false
 
     // macOS uses a selection binding; iOS navigates via NavigationLink
     #if os(macOS)
@@ -472,8 +473,31 @@ struct ScriptsListView: View {
         #endif
     }
 
+    /// The running free trial, when its checklist should head the list: not once hidden, and
+    /// not while searching, filtering or selecting.
+    private var checklistTrial: DateInterval? {
+        guard let trial = storeKit.trialPeriod, trial.end > .now,
+              hasSeenOnboarding, !trialChecklistHidden,
+              searchText.isEmpty, selectedTag == nil else { return nil }
+        #if os(iOS) || os(visionOS)
+        if editMode == .active { return nil }
+        #endif
+        return trial
+    }
+
     @ViewBuilder
     private var listRows: some View {
+        if let trial = checklistTrial {
+            Section {
+                TrialChecklistCard(trial: trial) {
+                    withAnimation { trialChecklistHidden = true }
+                }
+                #if os(macOS)
+                .padding(10)
+                .background(.quaternary.opacity(0.6), in: RoundedRectangle(cornerRadius: 10))
+                #endif
+            }
+        }
         if !allTags.isEmpty {
             Section {
                 tagFilterRow

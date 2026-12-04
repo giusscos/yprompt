@@ -681,3 +681,33 @@
 "A Roomier Script Editor" = "محرر نصوص أكثر رحابة";
 "Your title at the top of the page, more space around every line, and formatting right above the keyboard." = "العنوان أعلى الصفحة، ومساحة أكبر بين الأسطر، وأدوات التنسيق فوق لوحة المفاتيح مباشرة.";
 "App Tour" = "جولة التطبيق";
+
+/* Onboarding: try Voice Scroll; paywall feature list */
+"Say It Out Loud" = "قلها بصوت عالٍ";
+"Read the line below. yPrompt follows your voice and waits when you pause." = "اقرأ السطر أدناه. يتبع yPrompt صوتك وينتظر عندما تتوقف.";
+"Start Reading" = "ابدأ القراءة";
+"Skip" = "تخطٍّ";
+"That's Voice Scroll, one of the Pro tools." = "هذا هو التمرير بالصوت، إحدى أدوات Pro.";
+"yPrompt couldn't use the microphone. Check that one is connected, then try again." = "تعذّر على yPrompt استخدام الميكروفون. تأكد من توصيله، ثم حاول مرة أخرى.";
+"See All Pro Features" = "عرض كل ميزات Pro";
+"Show Less" = "عرض أقل";
+
+/* Trial checklist and trial reminder recap */
+"Read with Voice Scroll" = "اقرأ مع التمرير بالصوت";
+"Save a video without the mark" = "احفظ فيديو بدون العلامة";
+"Read from the notch" = "اقرأ من النتوء";
+"Check your Delivery Report" = "اطّلع على تقرير الإلقاء";
+"Set Scrolling to Voice, then start reading." = "اضبط «التمرير» على «صوت»، ثم ابدأ القراءة.";
+"Start reading a script, then tap the microphone." = "ابدأ قراءة نص، ثم اضغط على الميكروفون.";
+"Record a take, then save it from the editor." = "سجّل لقطة، ثم احفظها من المحرر.";
+"Set Display to Notch, then start reading." = "اضبط «العرض» على «النتوء»، ثم ابدأ القراءة.";
+"After a take, tap Delivery in the editor." = "بعد تسجيل لقطة، اضغط على «الإلقاء» في المحرر.";
+"After a take, click Delivery in the editor." = "بعد تسجيل لقطة، انقر على «الإلقاء» في المحرر.";
+"So far in your trial: %@." = "حتى الآن في فترتك التجريبية: %@.";
+"Before your trial ends, try Voice Scroll: set Scrolling to Voice, then start reading." = "قبل انتهاء فترتك التجريبية، جرّب التمرير بالصوت: اضبط «التمرير» على «صوت»، ثم ابدأ القراءة.";
+"Before your trial ends, try Voice Scroll: start reading a script, then tap the microphone." = "قبل انتهاء فترتك التجريبية، جرّب التمرير بالصوت: ابدأ قراءة نص، ثم اضغط على الميكروفون.";
+"Your Pro Trial" = "فترتك التجريبية لـ Pro";
+"Trial ends on %@" = "تنتهي الفترة التجريبية في %@";
+"Hide" = "إخفاء";
+"You've tried the best of Pro." = "لقد جرّبت أفضل ما في Pro.";
+"A checklist on your Scripts list keeps track as you try them." = "قائمة تحقق في قائمة «النصوص» تتابع ما جرّبته.";

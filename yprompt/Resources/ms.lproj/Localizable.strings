@@ -681,3 +681,33 @@
 "A Roomier Script Editor" = "Editor Skrip yang Lebih Lapang";
 "Your title at the top of the page, more space around every line, and formatting right above the keyboard." = "Tajuk di atas halaman, lebih ruang antara baris dan format teks betul-betul di atas papan kekunci.";
 "App Tour" = "Lawatan Apl";
+
+/* Onboarding: try Voice Scroll; paywall feature list */
+"Say It Out Loud" = "Sebut dengan Kuat";
+"Read the line below. yPrompt follows your voice and waits when you pause." = "Baca baris di bawah. yPrompt mengikut suara anda dan menunggu apabila anda berhenti seketika.";
+"Start Reading" = "Mula Membaca";
+"Skip" = "Langkau";
+"That's Voice Scroll, one of the Pro tools." = "Itulah Tatal Suara, salah satu alat Pro.";
+"yPrompt couldn't use the microphone. Check that one is connected, then try again." = "yPrompt tidak dapat menggunakan mikrofon. Pastikan mikrofon disambungkan, kemudian cuba lagi.";
+"See All Pro Features" = "Lihat Semua Ciri Pro";
+"Show Less" = "Tunjukkan Kurang";
+
+/* Trial checklist and trial reminder recap */
+"Read with Voice Scroll" = "Baca dengan Tatal Suara";
+"Save a video without the mark" = "Simpan video tanpa tanda";
+"Read from the notch" = "Baca dari takuk";
+"Check your Delivery Report" = "Semak Laporan Cara Bercakap";
+"Set Scrolling to Voice, then start reading." = "Tetapkan Tatal kepada Suara, kemudian mula membaca.";
+"Start reading a script, then tap the microphone." = "Mula membaca skrip, kemudian ketik mikrofon.";
+"Record a take, then save it from the editor." = "Buat satu rakaman, kemudian simpan dari editor.";
+"Set Display to Notch, then start reading." = "Tetapkan Paparan kepada Takuk, kemudian mula membaca.";
+"After a take, tap Delivery in the editor." = "Selepas rakaman, ketik Cara Bercakap dalam editor.";
+"After a take, click Delivery in the editor." = "Selepas rakaman, klik Cara Bercakap dalam editor.";
+"So far in your trial: %@." = "Setakat ini dalam percubaan anda: %@.";
+"Before your trial ends, try Voice Scroll: set Scrolling to Voice, then start reading." = "Sebelum percubaan anda tamat, cuba Tatal Suara: tetapkan Tatal kepada Suara, kemudian mula membaca.";
+"Before your trial ends, try Voice Scroll: start reading a script, then tap the microphone." = "Sebelum percubaan anda tamat, cuba Tatal Suara: mula membaca skrip, kemudian ketik mikrofon.";
+"Your Pro Trial" = "Percubaan Pro Anda";
+"Trial ends on %@" = "Percubaan tamat pada %@";
+"Hide" = "Sembunyikan";
+"You've tried the best of Pro." = "Anda sudah mencuba yang terbaik daripada Pro.";
+"A checklist on your Scripts list keeps track as you try them." = "Senarai semak dalam senarai Skrip menjejak apa yang anda cuba.";

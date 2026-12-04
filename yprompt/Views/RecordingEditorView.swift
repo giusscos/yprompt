@@ -661,7 +661,12 @@ private struct EditorContent: View {
         if let report = model.deliveryReport {
             Button {
                 deliveryTip.done()
-                if model.hasPro { showingDelivery = true } else { onUpgrade(.deliveryReport) }
+                if model.hasPro {
+                    showingDelivery = true
+                    TrialProgress.record(.report)
+                } else {
+                    onUpgrade(.deliveryReport)
+                }
             } label: {
                 HStack(spacing: 10) {
                     Text("Delivery")

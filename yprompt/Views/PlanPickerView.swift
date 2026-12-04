@@ -8,20 +8,77 @@ import StoreKit
 
 /// What Pro adds, shared by the paywall and the onboarding Pro page.
 /// Everything listed here is locked for free users; anything free stays off this list.
+/// Three rows show at first, the reason the reader came first; the rest are a tap away.
 struct ProFeatureList: View {
+    enum Feature: CaseIterable {
+        case voice, noMark, deliveryReport, notch, remote, lyrics, timed, unlimited, colors, future
+    }
+
+    /// Listed first: what brought the reader here.
+    var lead: Feature? = nil
+
+    @State private var showsAll = false
+
+    private static let collapsedCount = 3
+
+    /// The ones most worth paying for on this device come first.
+    private var ordered: [Feature] {
+        #if os(macOS)
+        let base: [Feature] = [.voice, .notch, .remote, .deliveryReport, .lyrics, .timed, .unlimited, .colors, .future]
+        #else
+        let base: [Feature] = [.voice, .noMark, .deliveryReport, .lyrics, .timed, .unlimited, .notch, .remote, .colors, .future]
+        #endif
+        guard let lead, base.contains(lead) else { return base }
+        return [lead] + base.filter { $0 != lead }
+    }
+
     var body: some View {
+        let features = ordered
+        let shown = showsAll ? features : Array(features.prefix(Self.collapsedCount))
         VStack(alignment: .leading, spacing: 14) {
-            #if !os(macOS)
+            ForEach(shown, id: \.self) { row($0) }
+            if features.count > Self.collapsedCount {
+                Button {
+                    withAnimation(.easeInOut(duration: 0.25)) { showsAll.toggle() }
+                } label: {
+                    HStack(spacing: 6) {
+                        Text(showsAll ? "Show Less" : "See All Pro Features")
+                        Image(systemName: "chevron.down")
+                            .rotationEffect(.degrees(showsAll ? 180 : 0))
+                            .font(.caption.weight(.bold))
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .frame(maxWidth: .infinity)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.borderless)
+                .padding(.top, 2)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func row(_ feature: Feature) -> some View {
+        switch feature {
+        case .noMark:
             row("sparkles.rectangle.stack.fill", .orange, "No yPrompt Mark", "Save your videos without the \"Made with yPrompt\" mark.")
-            #endif
+        case .deliveryReport:
             row("chart.bar.xaxis",   .mint,   "Delivery Report",      "Your pace, filler words, pauses and skipped lines after every take.")
+        case .voice:
             row("mic.fill",          .purple, "Voice Scroll",         "Follows your words as you speak and waits when you pause.")
+        case .lyrics:
             row("music.note.list",   .green,  "Lyrics Style",         "Every word lights up as you read, like song lyrics.")
+        case .timed:
             row("timer",             .teal,   "Timed Mode",           "Paces your script to finish right on time.")
+        case .unlimited:
             row("doc.fill",          .blue,   "Unlimited Scripts",    "No cap on how many you can create.")
+        case .notch:
             row("camera.fill",       .indigo, "Mac Notch Teleprompter", "Read from the notch, right next to your Mac's camera.")
+        case .remote:
             row("appletvremote.gen4.fill", .gray, "iPhone Remote",    "Control your Mac teleprompter from your iPhone.")
+        case .colors:
             row("paintpalette.fill", .pink,   "Custom Colors",        "Any text and background color you like.")
+        case .future:
             row("sparkles",          .yellow, "All Future Pro Features", "New Pro features are included in every plan.")
         }
     }

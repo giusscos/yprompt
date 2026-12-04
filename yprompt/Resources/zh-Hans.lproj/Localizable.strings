@@ -681,3 +681,33 @@
 "A Roomier Script Editor" = "更宽敞的稿子编辑器";
 "Your title at the top of the page, more space around every line, and formatting right above the keyboard." = "标题在页面顶部，行与行之间更宽松，格式按钮就在键盘上方。";
 "App Tour" = "应用导览";
+
+/* Onboarding: try Voice Scroll; paywall feature list */
+"Say It Out Loud" = "大声读出来";
+"Read the line below. yPrompt follows your voice and waits when you pause." = "读出下面这句话。yPrompt 会跟随你的声音，你停顿时它也会等待。";
+"Start Reading" = "开始朗读";
+"Skip" = "跳过";
+"That's Voice Scroll, one of the Pro tools." = "这就是语音滚动，Pro 工具之一。";
+"yPrompt couldn't use the microphone. Check that one is connected, then try again." = "yPrompt 无法使用麦克风。请检查是否已连接麦克风，然后重试。";
+"See All Pro Features" = "查看全部 Pro 功能";
+"Show Less" = "收起";
+
+/* Trial checklist and trial reminder recap */
+"Read with Voice Scroll" = "使用语音滚动朗读";
+"Save a video without the mark" = "保存一段无水印视频";
+"Read from the notch" = "在刘海处朗读";
+"Check your Delivery Report" = "查看表达报告";
+"Set Scrolling to Voice, then start reading." = "将“滚动”设为“语音”，然后开始朗读。";
+"Start reading a script, then tap the microphone." = "开始朗读一篇文稿，然后轻点麦克风。";
+"Record a take, then save it from the editor." = "录制一段，然后在编辑器中保存。";
+"Set Display to Notch, then start reading." = "将“显示”设为“刘海”，然后开始朗读。";
+"After a take, tap Delivery in the editor." = "录制后，在编辑器中轻点“表达”。";
+"After a take, click Delivery in the editor." = "录制后，在编辑器中点按“表达”。";
+"So far in your trial: %@." = "试用期间到目前为止：%@。";
+"Before your trial ends, try Voice Scroll: set Scrolling to Voice, then start reading." = "试用结束前，试试语音滚动：将“滚动”设为“语音”，然后开始朗读。";
+"Before your trial ends, try Voice Scroll: start reading a script, then tap the microphone." = "试用结束前，试试语音滚动：开始朗读一篇文稿，然后轻点麦克风。";
+"Your Pro Trial" = "你的 Pro 试用";
+"Trial ends on %@" = "试用结束于 %@";
+"Hide" = "隐藏";
+"You've tried the best of Pro." = "你已体验 Pro 的精华功能。";
+"A checklist on your Scripts list keeps track as you try them." = "“文稿”列表中的清单会记录你试过的功能。";

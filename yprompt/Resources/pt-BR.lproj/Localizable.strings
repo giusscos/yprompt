@@ -723,3 +723,33 @@
 "A Roomier Script Editor" = "Um editor de roteiro mais arejado";
 "Your title at the top of the page, more space around every line, and formatting right above the keyboard." = "Seu título no topo da página, mais espaço entre as linhas e a formatação logo acima do teclado.";
 "App Tour" = "Tour do app";
+
+/* Onboarding: try Voice Scroll; paywall feature list */
+"Say It Out Loud" = "Fale em voz alta";
+"Read the line below. yPrompt follows your voice and waits when you pause." = "Leia a frase abaixo. O yPrompt acompanha sua voz e espera quando você pausa.";
+"Start Reading" = "Começar a ler";
+"Skip" = "Pular";
+"That's Voice Scroll, one of the Pro tools." = "Essa é a Rolagem por voz, uma das ferramentas Pro.";
+"yPrompt couldn't use the microphone. Check that one is connected, then try again." = "O yPrompt não conseguiu usar o microfone. Verifique se há um conectado e tente de novo.";
+"See All Pro Features" = "Ver todos os recursos Pro";
+"Show Less" = "Mostrar menos";
+
+/* Trial checklist and trial reminder recap */
+"Read with Voice Scroll" = "Leia com a Rolagem por voz";
+"Save a video without the mark" = "Salve um vídeo sem a marca";
+"Read from the notch" = "Leia no notch";
+"Check your Delivery Report" = "Veja seu Relatório da Fala";
+"Set Scrolling to Voice, then start reading." = "Defina “Rolagem” como “Voz” e comece a ler.";
+"Start reading a script, then tap the microphone." = "Comece a ler um roteiro e toque no microfone.";
+"Record a take, then save it from the editor." = "Grave um take e salve pelo editor.";
+"Set Display to Notch, then start reading." = "Defina “Exibição” como “Notch” e comece a ler.";
+"After a take, tap Delivery in the editor." = "Depois de um take, toque em “Fala” no editor.";
+"After a take, click Delivery in the editor." = "Depois de um take, clique em “Fala” no editor.";
+"So far in your trial: %@." = "Até agora no seu teste: %@.";
+"Before your trial ends, try Voice Scroll: set Scrolling to Voice, then start reading." = "Antes que seu teste termine, experimente a Rolagem por voz: defina “Rolagem” como “Voz” e comece a ler.";
+"Before your trial ends, try Voice Scroll: start reading a script, then tap the microphone." = "Antes que seu teste termine, experimente a Rolagem por voz: comece a ler um roteiro e toque no microfone.";
+"Your Pro Trial" = "Seu teste Pro";
+"Trial ends on %@" = "O teste termina em %@";
+"Hide" = "Ocultar";
+"You've tried the best of Pro." = "Você experimentou o melhor do Pro.";
+"A checklist on your Scripts list keeps track as you try them." = "Uma lista em Roteiros marca o que você já experimentou.";

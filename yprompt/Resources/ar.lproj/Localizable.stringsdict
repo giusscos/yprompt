@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%lld reads with Voice Scroll</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%lld قراءة بالتمرير بالصوت</string>
+			<key>one</key>
+			<string>قراءة واحدة بالتمرير بالصوت</string>
+			<key>two</key>
+			<string>قراءتان بالتمرير بالصوت</string>
+			<key>few</key>
+			<string>%lld قراءات بالتمرير بالصوت</string>
+			<key>many</key>
+			<string>%lld قراءة بالتمرير بالصوت</string>
+			<key>other</key>
+			<string>%lld قراءة بالتمرير بالصوت</string>
+		</dict>
+	</dict>
+	<key>%lld videos saved without the mark</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%lld مقطع فيديو محفوظ بدون العلامة</string>
+			<key>one</key>
+			<string>مقطع فيديو واحد محفوظ بدون العلامة</string>
+			<key>two</key>
+			<string>مقطعا فيديو محفوظان بدون العلامة</string>
+			<key>few</key>
+			<string>%lld مقاطع فيديو محفوظة بدون العلامة</string>
+			<key>many</key>
+			<string>%lld مقطع فيديو محفوظ بدون العلامة</string>
+			<key>other</key>
+			<string>%lld مقطع فيديو محفوظ بدون العلامة</string>
+		</dict>
+	</dict>
+	<key>%lld reads from the notch</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%lld قراءة من النتوء</string>
+			<key>one</key>
+			<string>قراءة واحدة من النتوء</string>
+			<key>two</key>
+			<string>قراءتان من النتوء</string>
+			<key>few</key>
+			<string>%lld قراءات من النتوء</string>
+			<key>many</key>
+			<string>%lld قراءة من النتوء</string>
+			<key>other</key>
+			<string>%lld قراءة من النتوء</string>
+		</dict>
+	</dict>
+	<key>%lld Delivery Reports opened</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>فتح تقرير الإلقاء %lld مرة</string>
+			<key>one</key>
+			<string>فتح تقرير الإلقاء مرة واحدة</string>
+			<key>two</key>
+			<string>فتح تقرير الإلقاء مرتين</string>
+			<key>few</key>
+			<string>فتح تقرير الإلقاء %lld مرات</string>
+			<key>many</key>
+			<string>فتح تقرير الإلقاء %lld مرة</string>
+			<key>other</key>
+			<string>فتح تقرير الإلقاء %lld مرة</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

@@ -723,3 +723,33 @@
 "A Roomier Script Editor" = "A Roomier Script Editor";
 "Your title at the top of the page, more space around every line, and formatting right above the keyboard." = "Your title at the top of the page, more space around every line, and formatting right above the keyboard.";
 "App Tour" = "App Tour";
+
+/* Onboarding: try Voice Scroll; paywall feature list */
+"Say It Out Loud" = "Say It Out Loud";
+"Read the line below. yPrompt follows your voice and waits when you pause." = "Read the line below. yPrompt follows your voice and waits when you pause.";
+"Start Reading" = "Start Reading";
+"Skip" = "Skip";
+"That's Voice Scroll, one of the Pro tools." = "That's Voice Scroll, one of the Pro tools.";
+"yPrompt couldn't use the microphone. Check that one is connected, then try again." = "yPrompt couldn't use the microphone. Check that one is connected, then try again.";
+"See All Pro Features" = "See All Pro Features";
+"Show Less" = "Show Less";
+
+/* Trial checklist and trial reminder recap */
+"Read with Voice Scroll" = "Read with Voice Scroll";
+"Save a video without the mark" = "Save a video without the mark";
+"Read from the notch" = "Read from the notch";
+"Check your Delivery Report" = "Check your Delivery Report";
+"Set Scrolling to Voice, then start reading." = "Set Scrolling to Voice, then start reading.";
+"Start reading a script, then tap the microphone." = "Start reading a script, then tap the microphone.";
+"Record a take, then save it from the editor." = "Record a take, then save it from the editor.";
+"Set Display to Notch, then start reading." = "Set Display to Notch, then start reading.";
+"After a take, tap Delivery in the editor." = "After a take, tap Delivery in the editor.";
+"After a take, click Delivery in the editor." = "After a take, click Delivery in the editor.";
+"So far in your trial: %@." = "So far in your trial: %@.";
+"Before your trial ends, try Voice Scroll: set Scrolling to Voice, then start reading." = "Before your trial ends, try Voice Scroll: set Scrolling to Voice, then start reading.";
+"Before your trial ends, try Voice Scroll: start reading a script, then tap the microphone." = "Before your trial ends, try Voice Scroll: start reading a script, then tap the microphone.";
+"Your Pro Trial" = "Your Pro Trial";
+"Trial ends on %@" = "Trial ends on %@";
+"Hide" = "Hide";
+"You've tried the best of Pro." = "You've tried the best of Pro.";
+"A checklist on your Scripts list keeps track as you try them." = "A checklist on your Scripts list keeps track as you try them.";

@@ -79,11 +79,8 @@ struct PaywallView: View {
     // MARK: - Header
 
     private var headerSection: some View {
-        VStack(spacing: 10) {
-            Image(systemName: "crown.fill")
-                .font(.largeTitle)
-                .symbolRenderingMode(.hierarchical)
-                .foregroundStyle(.yellow)
+        VStack(spacing: 16) {
+            ProHeroCard()
             VStack(spacing: 6) {
                 Text(headline)
                     .font(.title2.bold())
@@ -116,8 +113,17 @@ struct PaywallView: View {
 
     // MARK: - Features
 
+    private var leadFeature: ProFeatureList.Feature? {
+        switch context {
+        case .upgrade: nil
+        case .firstRead: .voice
+        case .removeMark: .noMark
+        case .deliveryReport: .deliveryReport
+        }
+    }
+
     private var featuresSection: some View {
-        ProFeatureList()
+        ProFeatureList(lead: leadFeature)
             .padding(16)
             .ypGlassEffect(cornerRadius: 16)
     }

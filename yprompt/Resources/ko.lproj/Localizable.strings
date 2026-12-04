@@ -681,3 +681,33 @@
 "A Roomier Script Editor" = "더 여유로운 대본 편집기";
 "Your title at the top of the page, more space around every line, and formatting right above the keyboard." = "페이지 맨 위의 제목, 넉넉한 줄 간격, 키보드 바로 위의 서식 버튼.";
 "App Tour" = "앱 둘러보기";
+
+/* Onboarding: try Voice Scroll; paywall feature list */
+"Say It Out Loud" = "소리 내어 읽어 보세요";
+"Read the line below. yPrompt follows your voice and waits when you pause." = "아래 문장을 읽어 보세요. yPrompt가 목소리를 따라가고, 잠시 멈추면 기다립니다.";
+"Start Reading" = "읽기 시작";
+"Skip" = "건너뛰기";
+"That's Voice Scroll, one of the Pro tools." = "이것이 음성 스크롤, Pro 도구 중 하나입니다.";
+"yPrompt couldn't use the microphone. Check that one is connected, then try again." = "yPrompt에서 마이크를 사용할 수 없습니다. 마이크가 연결되어 있는지 확인한 후 다시 시도하세요.";
+"See All Pro Features" = "모든 Pro 기능 보기";
+"Show Less" = "간단히 보기";
+
+/* Trial checklist and trial reminder recap */
+"Read with Voice Scroll" = "음성 스크롤로 읽기";
+"Save a video without the mark" = "마크 없이 비디오 저장하기";
+"Read from the notch" = "노치에서 읽기";
+"Check your Delivery Report" = "말하기 리포트 확인하기";
+"Set Scrolling to Voice, then start reading." = "'스크롤'을 '음성'으로 설정한 다음 읽기를 시작하세요.";
+"Start reading a script, then tap the microphone." = "대본 읽기를 시작한 다음 마이크를 탭하세요.";
+"Record a take, then save it from the editor." = "녹화한 다음 편집기에서 저장하세요.";
+"Set Display to Notch, then start reading." = "'디스플레이'를 '노치'로 설정한 다음 읽기를 시작하세요.";
+"After a take, tap Delivery in the editor." = "녹화 후 편집기에서 '말하기'를 탭하세요.";
+"After a take, click Delivery in the editor." = "녹화 후 편집기에서 '말하기'를 클릭하세요.";
+"So far in your trial: %@." = "지금까지 체험 기간 동안: %@.";
+"Before your trial ends, try Voice Scroll: set Scrolling to Voice, then start reading." = "체험이 끝나기 전에 음성 스크롤을 사용해 보세요. '스크롤'을 '음성'으로 설정한 다음 읽기를 시작하세요.";
+"Before your trial ends, try Voice Scroll: start reading a script, then tap the microphone." = "체험이 끝나기 전에 음성 스크롤을 사용해 보세요. 대본 읽기를 시작한 다음 마이크를 탭하세요.";
+"Your Pro Trial" = "Pro 체험";
+"Trial ends on %@" = "체험 종료일: %@";
+"Hide" = "숨기기";
+"You've tried the best of Pro." = "Pro의 핵심 기능을 모두 사용해 보셨습니다.";
+"A checklist on your Scripts list keeps track as you try them." = "대본 목록의 체크리스트에서 사용해 본 기능을 확인할 수 있습니다.";
