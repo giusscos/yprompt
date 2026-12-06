@@ -32,6 +32,7 @@ final class VoiceScrollService {
     @ObservationIgnored private let tracker = SpeechWordTracker()
     @ObservationIgnored private var words: ScriptWords?
     @ObservationIgnored private var configurationObserver: NSObjectProtocol?
+    @ObservationIgnored private var restartTask: Task<Void, Never>?
     // Asymmetric smoothing: fast attack so speech onset is detected quickly,
     // slow release so short silent gaps don't cut the scroll mid-word.
     private let attackFactor: Float = 0.35
@@ -128,6 +129,8 @@ final class VoiceScrollService {
         demoTask?.cancel()
         demoTask = nil
         #endif
+        restartTask?.cancel()
+        restartTask = nil
         tracker.stop()
         isTrackingWords = false
         engine.inputNode.removeTap(onBus: 0)
@@ -162,17 +165,34 @@ final class VoiceScrollService {
         return true
     }
 
+    /// AVAudioEngine raises an Objective-C exception (which Swift can't catch) when a tap's
+    /// format doesn't match the microphone, or when the bus already has a tap. Both happen
+    /// when the camera reconfigures the audio session (e.g. 44.1 → 48 kHz) as recording
+    /// starts, so check them here and report failure instead.
     private func installTap() -> Bool {
         let inputNode = engine.inputNode
+        inputNode.removeTap(onBus: 0)
+        if !tapFormatMatchesHardware(inputNode) {
+            // The engine caches the old format until it's reset.
+            engine.stop()
+            engine.reset()
+        }
+        guard tapFormatMatchesHardware(inputNode) else { return false }
         let format = inputNode.outputFormat(forBus: 0)
-        // No usable microphone at the moment (e.g. mid route change).
-        guard format.sampleRate > 0, format.channelCount > 0 else { return false }
         let power: @Sendable (Float) -> Void = { [weak self] power in
             Task { @MainActor [weak self] in self?.apply(power: power) }
         }
         inputNode.installTap(onBus: 0, bufferSize: 1024, format: format,
                              block: Self.makeTap(sink: tracker.sink, onPower: power))
         return true
+    }
+
+    /// A usable microphone whose sample rate the engine has caught up with.
+    private func tapFormatMatchesHardware(_ inputNode: AVAudioInputNode) -> Bool {
+        let hardware = inputNode.inputFormat(forBus: 0)
+        let format = inputNode.outputFormat(forBus: 0)
+        return hardware.sampleRate > 0 && hardware.channelCount > 0
+            && format.sampleRate == hardware.sampleRate && format.channelCount > 0
     }
 
     /// Runs on the audio thread, so it must not inherit the main actor.
@@ -198,13 +218,23 @@ final class VoiceScrollService {
     }
 
     /// The system stops the engine when the audio route or session changes,
-    /// for example when the camera starts capturing.
-    private func restartAfterConfigurationChange() {
+    /// for example when the camera starts capturing. Mid-change the microphone may not be
+    /// ready yet, so try again shortly a few times before giving up.
+    private func restartAfterConfigurationChange(attempt: Int = 0) {
         guard isRunning else { return }
+        restartTask?.cancel()
+        restartTask = nil
+        if configureAudioSession(), installTap(), (try? engine.start()) != nil {
+            tracker.restart()
+            return
+        }
         engine.inputNode.removeTap(onBus: 0)
-        guard configureAudioSession(), installTap() else { return }
-        try? engine.start()
-        tracker.restart()
+        guard attempt < 3 else { return }
+        restartTask = Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(300))
+            guard !Task.isCancelled else { return }
+            self?.restartAfterConfigurationChange(attempt: attempt + 1)
+        }
     }
 
     // MARK: - Normalization (dB <-> 0…1, range: -60…0 dB)
