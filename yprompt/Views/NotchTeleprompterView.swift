@@ -83,13 +83,27 @@ struct NotchTeleprompterView: View {
     }
 
     private var horizontalInset: CGFloat { FloatingTeleprompterManager.notchTopRadius + 8 }
+    /// Lines leave the band at the top: they fade over this height instead of being cut off
+    /// under the camera strip.
+    private static let topFadeHeight: CGFloat = 12
+    /// The first line (in lyrics style, the line being read) sits just below the top fade,
+    /// fully visible.
+    private static let verticalTopInset: CGFloat = topFadeHeight
 
-    /// Vertical: lines fade out as they reach the bottom of the band. Horizontal: words fade
-    /// in at the right edge and out at the left one.
+    /// Where the text sits before reading starts. Vertical: first line at the top of the band,
+    /// by the camera, where the reader looks. Horizontal: just past the right edge, to run in.
+    private var startOffset: CGFloat { isVertical ? Self.verticalTopInset : viewportSize }
+    /// How far the text travels from its start until it has scrolled out of the band.
+    private var travel: CGFloat { isVertical ? contentSize : viewportSize + contentSize }
+
+    /// Vertical: lines fade in at the top as they leave and out at the bottom as they reach
+    /// the camera. Horizontal: words fade in at the right edge and out at the left one.
     @ViewBuilder
     private var textFade: some View {
         if isVertical {
             VStack(spacing: 0) {
+                LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom)
+                    .frame(height: Self.topFadeHeight)
                 Rectangle()
                 LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom)
                     .frame(height: min(26, textBandH * 0.3))
@@ -139,7 +153,7 @@ struct NotchTeleprompterView: View {
                             textColor: .white,
                             alignment: isVertical ? verticalAlignment : 0,
                             horizontalPadding: horizontalInset,
-                            topInset: isVertical ? 4 : 0,
+                            topInset: isVertical ? Self.verticalTopInset : 0,
                             anchor: 0,
                             upcomingOpacity: 0.5,
                             pastOpacity: 0.3,
@@ -213,8 +227,7 @@ struct NotchTeleprompterView: View {
         .onReceive(ticker) { _ in tickScroll() }
         .onReceive(viewModel.notchSeekRequest) { fraction in
             guard contentSize > 0 else { return }
-            let totalSpan = viewportSize + contentSize
-            scrollOffset = viewportSize - CGFloat(fraction) * totalSpan
+            scrollOffset = startOffset - CGFloat(fraction) * travel
             viewModel.notchProgress = fraction
         }
         .onReceive(manager.notchScrollDelta) { delta in
@@ -248,6 +261,9 @@ struct NotchTeleprompterView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .background(contentSizeReader(viewport: geo.size.height))
                 .offset(y: scrollOffset)
+                // The band's size, not the whole script's: the band clips the text and fades
+                // it out at its bottom edge, so it never runs on behind the camera.
+                .frame(width: geo.size.width, height: geo.size.height, alignment: .top)
         } else {
             Text(text)
                 .font(readingFont.resolved(for: text).font(size: manager.notchFontSize, weight: .semibold))
@@ -257,6 +273,8 @@ struct NotchTeleprompterView: View {
                 .fixedSize()
                 .background(contentSizeReader(viewport: geo.size.width))
                 .offset(x: scrollOffset)
+                // The band's size, so the fade sits at both of its edges, not the ends of the text.
+                .frame(width: geo.size.width, height: geo.size.height, alignment: .leading)
         }
     }
 
@@ -266,7 +284,7 @@ struct NotchTeleprompterView: View {
                 .onAppear {
                     contentSize = primaryAxis(of: tg.size)
                     viewportSize = viewport
-                    scrollOffset = viewport
+                    scrollOffset = startOffset
                 }
                 .onChange(of: tg.size.width) { _, w in
                     if !isVertical { contentSize = w }
@@ -283,7 +301,7 @@ struct NotchTeleprompterView: View {
 
     private func resetScroll(viewport: CGFloat) {
         viewportSize = viewport
-        scrollOffset = viewport
+        scrollOffset = startOffset
         viewModel.notchProgress = 0
     }
 
@@ -293,7 +311,7 @@ struct NotchTeleprompterView: View {
         if viewModel.voiceScrollEnabled {
             if let heard = viewModel.voiceTrackedFraction, contentSize > 0 {
                 // Ease towards the words heard so far.
-                let target = viewportSize - CGFloat(heard) * (viewportSize + contentSize)
+                let target = startOffset - CGFloat(heard) * travel
                 scrollOffset += min(0, target - scrollOffset) * 0.12
                 viewModel.notchProgress = heard
                 if heard >= 1 && scrollOffset <= target + 1 { finish() }
@@ -303,18 +321,15 @@ struct NotchTeleprompterView: View {
         }
         let pixelsPerFrame = viewModel.pixelsPerSecond(contentLength: contentSize, speed: viewModel.scrollSpeed) / 60.0
         scrollOffset -= pixelsPerFrame
-        if contentSize > 0 && scrollOffset < -(contentSize + 20) {
+        if contentSize > 0 && scrollOffset < startOffset - travel - 20 {
             finish()
-        } else if contentSize > 0 {
-            let totalSpan = viewportSize + contentSize
-            if totalSpan > 0 {
-                viewModel.notchProgress = Double(max(0, min(1, (viewportSize - scrollOffset) / totalSpan)))
-            }
+        } else if contentSize > 0, travel > 0 {
+            viewModel.notchProgress = Double(max(0, min(1, (startOffset - scrollOffset) / travel)))
         }
     }
 
     private func finish() {
-        scrollOffset = viewportSize
+        scrollOffset = startOffset
         viewModel.notchProgress = 0
         viewModel.pause()
         viewModel.isFinished = true

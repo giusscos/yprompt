@@ -167,15 +167,7 @@ struct MenuBarView: View {
                     manager.openMainWindow?()
                 }
             }
-            SettingsLink {
-                Image(systemName: "gearshape")
-                    .font(.system(size: 13, weight: .medium))
-                    .frame(width: 26, height: 26)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .foregroundStyle(.secondary)
-            .help("Settings")
+            HeaderSettingsButton()
             HeaderIconButton(systemImage: "power", help: "Quit yPrompt") {
                 NSApp.terminate(nil)
             }
@@ -768,17 +760,44 @@ private struct HeaderIconButton: View {
 
     var body: some View {
         Button(action: action) {
-            Image(systemName: systemImage)
-                .font(.system(size: 13, weight: .medium))
-                .frame(width: 26, height: 26)
-                .background(isHovering ? AnyShapeStyle(.quaternary) : AnyShapeStyle(.clear), in: Circle())
-                .contentShape(Circle())
+            HeaderIcon(systemImage: systemImage, isHovering: isHovering)
         }
         .buttonStyle(.plain)
         .foregroundStyle(.secondary)
         .onHover { isHovering = $0 }
         .help(help)
         .accessibilityLabel(help)
+    }
+}
+
+/// Settings beside the other header buttons, with the same hover. A SettingsLink, as only
+/// that opens the Settings window from here.
+private struct HeaderSettingsButton: View {
+    @State private var isHovering = false
+
+    var body: some View {
+        SettingsLink {
+            HeaderIcon(systemImage: "gearshape", isHovering: isHovering)
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(.secondary)
+        .onHover { isHovering = $0 }
+        .help("Settings")
+        .accessibilityLabel("Settings")
+    }
+}
+
+/// A header button's symbol, with a circle behind it while the pointer is over it.
+private struct HeaderIcon: View {
+    let systemImage: String
+    let isHovering: Bool
+
+    var body: some View {
+        Image(systemName: systemImage)
+            .font(.system(size: 13, weight: .medium))
+            .frame(width: 26, height: 26)
+            .background(isHovering ? AnyShapeStyle(.quaternary) : AnyShapeStyle(.clear), in: Circle())
+            .contentShape(Circle())
     }
 }
 
